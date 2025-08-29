@@ -1,0 +1,67 @@
+# PaddleOCR Docker Image for M1 Mac (ARM64)
+FROM python:3.10-slim
+
+# Set environment variables
+ENV PYTHONUNBUFFERED=1
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
+    libglib2.0-0 \
+    libsm6 \
+    libxext6 \
+    libxrender-dev \
+    libgomp1 \
+    libgthread-2.0-0 \
+    libjpeg-dev \
+    libpng-dev \
+    libtiff-dev \
+    wget \
+    curl \
+    git \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install Python dependencies
+RUN pip install --no-cache-dir \
+    numpy==1.23.5 \
+    opencv-python==4.8.1.78 \
+    Pillow \
+    requests \
+    PyYAML \
+    tqdm \
+    matplotlib \
+    shapely \
+    pyclipper \
+    lmdb \
+    tifffile \
+    rapidfuzz \
+    opencv-contrib-python==4.8.1.78
+
+# Install PaddlePaddle CPU version (ARM64 compatible)
+RUN pip install --no-cache-dir paddlepaddle
+
+# Install PaddleOCR with compatible version
+RUN pip install --no-cache-dir paddleocr
+
+# Install additional OCR tools
+RUN pip install --no-cache-dir \
+    easyocr \
+    pytesseract
+
+# Set working directory
+WORKDIR /workspace
+
+# Create entrypoint script
+RUN echo '#!/bin/bash\n\
+echo "🚀 PaddleOCR Docker Container for M1 Mac"\n\
+echo "Architecture: $(uname -m)"\n\
+echo "Python: $(python --version)"\n\
+echo ""\n\
+echo "Available commands:"\n\
+echo "  python -c \"from paddleocr import PaddleOCR; ocr = PaddleOCR(lang=\\\"ch\\\"); print(\\\"✅ PaddleOCR ready!\\\")\""\n\
+echo "  python -c \"import easyocr; reader = easyocr.Reader([\\\"ch_tra\\\", \\\"en\\\"]); print(\\\"✅ EasyOCR ready!\\\")\""\n\
+echo ""\n\
+exec "$@"' > /entrypoint.sh && chmod +x /entrypoint.sh
+
+ENTRYPOINT ["/entrypoint.sh"]
+CMD ["bash"]

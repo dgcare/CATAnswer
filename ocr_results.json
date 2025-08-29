@@ -1,0 +1,222 @@
+[
+  {
+    "success": false,
+    "file_path": "temp_images/page_001.png",
+    "error": "Unknown argument: show_log",
+    "extracted_text": [],
+    "combined_text": "",
+    "total_text_length": 0,
+    "confidence": 0.0,
+    "text_count": 0,
+    "source": "paddleocr_docker"
+  },
+  {
+    "success": false,
+    "file_path": "temp_images/page_002.png",
+    "error": "Unknown argument: show_log",
+    "extracted_text": [],
+    "combined_text": "",
+    "total_text_length": 0,
+    "confidence": 0.0,
+    "text_count": 0,
+    "source": "paddleocr_docker"
+  },
+  {
+    "success": false,
+    "file_path": "temp_images/page_003.png",
+    "error": "Unknown argument: show_log",
+    "extracted_text": [],
+    "combined_text": "",
+    "total_text_length": 0,
+    "confidence": 0.0,
+    "text_count": 0,
+    "source": "paddleocr_docker"
+  },
+  {
+    "success": false,
+    "file_path": "temp_images/page_004.png",
+    "error": "Unknown argument: show_log",
+    "extracted_text": [],
+    "combined_text": "",
+    "total_text_length": 0,
+    "confidence": 0.0,
+    "text_count": 0,
+    "source": "paddleocr_docker"
+  },
+  {
+    "success": false,
+    "file_path": "temp_images/page_005.png",
+    "error": "Unknown argument: show_log",
+    "extracted_text": [],
+    "combined_text": "",
+    "total_text_length": 0,
+    "confidence": 0.0,
+    "text_count": 0,
+    "source": "paddleocr_docker"
+  },
+  {
+    "success": false,
+    "file_path": "temp_images/page_006.png",
+    "error": "Unknown argument: show_log",
+    "extracted_text": [],
+    "combined_text": "",
+    "total_text_length": 0,
+    "confidence": 0.0,
+    "text_count": 0,
+    "source": "paddleocr_docker"
+  },
+  {
+    "success": false,
+    "file_path": "temp_images/page_007.png",
+    "error": "Unknown argument: show_log",
+    "extracted_text": [],
+    "combined_text": "",
+    "total_text_length": 0,
+    "confidence": 0.0,
+    "text_count": 0,
+    "source": "paddleocr_docker"
+  },
+  {
+    "success": false,
+    "file_path": "temp_images/page_008.png",
+    "error": "Unknown argument: show_log",
+    "extracted_text": [],
+    "combined_text": "",
+    "total_text_length": 0,
+    "confidence": 0.0,
+    "text_count": 0,
+    "source": "paddleocr_docker"
+  },
+  {
+    "success": false,
+    "file_path": "temp_images/page_009.png",
+    "error": "Unknown argument: show_log",
+    "extracted_text": [],
+    "combined_text": "",
+    "total_text_length": 0,
+    "confidence": 0.0,
+    "text_count": 0,
+    "source": "paddleocr_docker"
+  },
+  {
+    "success": false,
+    "file_path": "temp_images/page_010.png",
+    "error": "Unknown argument: show_log",
+    "extracted_text": [],
+    "combined_text": "",
+    "total_text_length": 0,
+    "confidence": 0.0,
+    "text_count": 0,
+    "source": "paddleocr_docker"
+  },
+  {
+    "success": false,
+    "file_path": "temp_images/page_011.png",
+    "error": "Unknown argument: show_log",
+    "extracted_text": [],
+    "combined_text": "",
+    "total_text_length": 0,
+    "confidence": 0.0,
+    "text_count": 0,
+    "source": "paddleocr_docker"
+  },
+  {
+    "success": false,
+    "file_path": "temp_images/page_012.png",
+    "error": "Unknown argument: show_log",
+    "extracted_text": [],
+    "combined_text": "",
+    "total_text_length": 0,
+    "confidence": 0.0,
+    "text_count": 0,
+    "source": "paddleocr_docker"
+  },
+  {
+    "success": false,
+    "file_path": "temp_images/page_013.png",
+    "error": "Unknown argument: show_log",
+    "extracted_text": [],
+    "combined_text": "",
+    "total_text_length": 0,
+    "confidence": 0.0,
+    "text_count": 0,
+    "source": "paddleocr_docker"
+  },
+  {
+    "success": false,
+    "file_path": "temp_images/page_014.png",
+    "error": "Unknown argument: show_log",
+    "extracted_text": [],
+    "combined_text": "",
+    "total_text_length": 0,
+    "confidence": 0.0,
+    "text_count": 0,
+    "source": "paddleocr_docker"
+  },
+  {
+    "success": false,
+    "file_path": "temp_images/page_015.png",
+    "error": "Unknown argument: show_log",
+    "extracted_text": [],
+    "combined_text": "",
+    "total_text_length": 0,
+    "confidence": 0.0,
+    "text_count": 0,
+    "source": "paddleocr_docker"
+  },
+  {
+    "success": false,
+    "file_path": "temp_images/page_016.png",
+    "error": "Unknown argument: show_log",
+    "extracted_text": [],
+    "combined_text": "",
+    "total_text_length": 0,
+    "confidence": 0.0,
+    "text_count": 0,
+    "source": "paddleocr_docker"
+  },
+  {
+    "success": false,
+    "file_path": "temp_images/page_017.png",
+    "error": "Unknown argument: show_log",
+    "extracted_text": [],
+    "combined_text": "",
+    "total_text_length": 0,
+    "confidence": 0.0,
+    "text_count": 0,
+    "source": "paddleocr_docker"
+  },
+  {
+    "success": false,
+    "file_path": "temp_images/page_018.png",
+    "error": "Unknown argument: show_log",
+    "extracted_text": [],
+    "combined_text": "",
+    "total_text_length": 0,
+    "confidence": 0.0,
+    "text_count": 0,
+    "source": "paddleocr_docker"
+  },
+  {
+    "success": false,
+    "file_path": "temp_images/page_019.png",
+    "error": "Unknown argument: show_log",
+    "extracted_text": [],
+    "combined_text": "",
+    "total_text_length": 0,
+    "confidence": 0.0,
+    "text_count": 0,
+    "source": "paddleocr_docker"
+  },
+  {
+    "success": false,
+    "file_path": "temp_images/page_020.png",
+    "error": "Unknown argument: show_log",
+    "extracted_text": [],
+    "combined_text": "",
+    "total_text_length": 0,
+    "confidence": 0.0,
+    "text_count": 0,
+    "source": "paddleocr_docker"
+  }
+]

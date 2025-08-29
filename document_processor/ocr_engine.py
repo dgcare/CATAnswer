@@ -199,24 +199,32 @@ class OCREngine:
                 'confidence': 0
             }
     
-    def process_image_array(self, image_array: np.ndarray) -> Dict[str, any]:
+    def process_image_array(self, image_input) -> Dict[str, any]:
         """
-        Process image array (for mobile uploads)
+        Process image input (PIL Image, numpy array, or file path)
         
         Args:
-            image_array: Image as numpy array
+            image_input: PIL Image, numpy array, or file path
             
         Returns:
             OCR results
         """
         try:
+            # Convert PIL Image to numpy array if needed
+            if hasattr(image_input, 'convert'):  # PIL Image
+                image_array = np.array(image_input)
+            elif hasattr(image_input, 'shape'):  # numpy array
+                image_array = image_input
+            else:
+                raise ValueError("Unsupported image type")
+            
             results = self.extract_text_hybrid(image_array)
             results['source'] = 'array'
             
             return results
             
         except Exception as e:
-            logger.error(f"Failed to process image array: {e}")
+            logger.error(f"Failed to process image input: {e}")
             return {
                 'error': str(e),
                 'source': 'array',
