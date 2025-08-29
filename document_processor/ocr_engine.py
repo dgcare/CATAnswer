@@ -31,10 +31,21 @@ class OCREngine:
             pytesseract.pytesseract.tesseract_cmd = tesseract_path
         
         # Initialize EasyOCR for better Chinese and handwriting support
-        self.easyocr_reader = easyocr.Reader(
-            ['ch_tra', 'ch_sim', 'en'],  # Traditional Chinese, Simplified Chinese, English
-            gpu=False  # Set to True if GPU available
-        )
+        try:
+            self.easyocr_reader = easyocr.Reader(
+                ['ch_tra', 'en'],  # Traditional Chinese + English (compatible pair)
+                gpu=False,  # Set to True if GPU available
+                verbose=False  # Reduce output noise
+            )
+        except Exception as e:
+            logger.warning(f"Failed to initialize EasyOCR with Chinese: {e}")
+            try:
+                # Fallback to English only
+                self.easyocr_reader = easyocr.Reader(['en'], gpu=False, verbose=False)
+                logger.info("EasyOCR initialized with English only")
+            except Exception as e2:
+                logger.error(f"Failed to initialize EasyOCR: {e2}")
+                self.easyocr_reader = None
         
         # Configure Tesseract for Chinese
         self.tesseract_config = '--oem 3 --psm 6 -l chi_tra+chi_sim+eng'
@@ -106,6 +117,10 @@ class OCREngine:
         Returns:
             List of detected text with confidence scores
         """
+        if self.easyocr_reader is None:
+            logger.warning("EasyOCR not available, skipping")
+            return []
+            
         try:
             results = self.easyocr_reader.readtext(image)
             

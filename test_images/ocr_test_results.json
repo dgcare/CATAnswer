@@ -1,0 +1,844 @@
+{
+  "traditional_chinese": {
+    "image_path": "test_images/traditional_chinese_test.png",
+    "ocr_result": {
+      "tesseract_text": "Traditional Chinese Test\n包含數學題目 :\n\n2+3=5\n\n科学概念 :\n\n光合作用是植物製造食物的過程。",
+      "easyocr_text": "Traditional Chinese Test 這是繁體中文測試 包含數學題目 2+ 3= 5 科學概念 光合作用是植物製造食物的過程",
+      "easyocr_detailed": [
+        {
+          "text": "Traditional Chinese Test",
+          "confidence": 0.6105630314381149,
+          "bbox": [
+            [
+              46,
+              46
+            ],
+            [
+              324,
+              46
+            ],
+            [
+              324,
+              74
+            ],
+            [
+              46,
+              74
+            ]
+          ]
+        },
+        {
+          "text": "這是繁體中文測試",
+          "confidence": 0.995981617907175,
+          "bbox": [
+            [
+              47,
+              95
+            ],
+            [
+              249,
+              95
+            ],
+            [
+              249,
+              131
+            ],
+            [
+              47,
+              131
+            ]
+          ]
+        },
+        {
+          "text": "包含數學題目",
+          "confidence": 0.9974150315200544,
+          "bbox": [
+            [
+              48,
+              137
+            ],
+            [
+              199,
+              137
+            ],
+            [
+              199,
+              169
+            ],
+            [
+              48,
+              169
+            ]
+          ]
+        },
+        {
+          "text": "2+ 3= 5",
+          "confidence": 0.5907259426007145,
+          "bbox": [
+            [
+              46,
+              178
+            ],
+            [
+              148,
+              178
+            ],
+            [
+              148,
+              204
+            ],
+            [
+              46,
+              204
+            ]
+          ]
+        },
+        {
+          "text": "科學概念",
+          "confidence": 0.9680678248405457,
+          "bbox": [
+            [
+              47,
+              215
+            ],
+            [
+              155,
+              215
+            ],
+            [
+              155,
+              251
+            ],
+            [
+              47,
+              251
+            ]
+          ]
+        },
+        {
+          "text": "光合作用是植物製造食物的過程",
+          "confidence": 0.9935769244945072,
+          "bbox": [
+            [
+              47,
+              255
+            ],
+            [
+              391,
+              255
+            ],
+            [
+              391,
+              291
+            ],
+            [
+              47,
+              291
+            ]
+          ]
+        }
+      ],
+      "confidence": 0.8593883954668519,
+      "combined_text": "Traditional Chinese Test\n包含數學題目 :\n\n2+3=5\n\n科学概念 :\n\n光合作用是植物製造食物的過程。\nTraditional Chinese Test 這是繁體中文測試 包含數學題目 2+ 3= 5 科學概念 光合作用是植物製造食物的過程",
+      "image_path": "test_images/traditional_chinese_test.png"
+    },
+    "accuracy_metrics": {
+      "overall_accuracy": 47.5609756097561,
+      "character_accuracy": 0,
+      "word_accuracy": 95.1219512195122,
+      "confidence_score": 0.8593883954668519,
+      "expected_text": "這是繁體中文測試。包含數學題目：2 + 3 = 5科學概念：光合作用是植物製造食物的過程。",
+      "ocr_text": "Traditional Chinese Test\n包含數學題目 :\n\n2+3=5\n\n科学概念 :\n\n光合作用是植物製造食物的過程。\nTraditional Chinese Test 這是繁體中文測試 包含數學題目 2+ 3= 5 科學概念 光合作用是植物製造食物的過程",
+      "text_length_ratio": 2.977777777777778
+    },
+    "success": true
+  },
+  "simplified_chinese": {
+    "image_path": "test_images/simplified_chinese_test.png",
+    "ocr_result": {
+      "tesseract_text": "Simplified Chinese Test\n这是简体中文测试\n包含数学题目 :\n15X4=60\n\n历史知识 :\n\n秦始皇统一了中国。",
+      "easyocr_text": "Simplified Chinese Test 這是簡體中文測試 包含數學題目 15`4= 60 曆史知識 秦始皇統一7中國",
+      "easyocr_detailed": [
+        {
+          "text": "Simplified Chinese Test",
+          "confidence": 0.9411582783009019,
+          "bbox": [
+            [
+              44,
+              44
+            ],
+            [
+              317,
+              44
+            ],
+            [
+              317,
+              82
+            ],
+            [
+              44,
+              82
+            ]
+          ]
+        },
+        {
+          "text": "這是簡體中文測試",
+          "confidence": 0.7756312962592259,
+          "bbox": [
+            [
+              47,
+              95
+            ],
+            [
+              248,
+              95
+            ],
+            [
+              248,
+              131
+            ],
+            [
+              47,
+              131
+            ]
+          ]
+        },
+        {
+          "text": "包含數學題目",
+          "confidence": 0.7931002747274314,
+          "bbox": [
+            [
+              47,
+              135
+            ],
+            [
+              201,
+              135
+            ],
+            [
+              201,
+              171
+            ],
+            [
+              47,
+              171
+            ]
+          ]
+        },
+        {
+          "text": "15`4= 60",
+          "confidence": 0.7309464590498204,
+          "bbox": [
+            [
+              48,
+              178
+            ],
+            [
+              176,
+              178
+            ],
+            [
+              176,
+              206
+            ],
+            [
+              48,
+              206
+            ]
+          ]
+        },
+        {
+          "text": "曆史知識",
+          "confidence": 0.5324487686157227,
+          "bbox": [
+            [
+              48,
+              218
+            ],
+            [
+              154,
+              218
+            ],
+            [
+              154,
+              248
+            ],
+            [
+              48,
+              248
+            ]
+          ]
+        },
+        {
+          "text": "秦始皇統一7中國",
+          "confidence": 0.6812536139357815,
+          "bbox": [
+            [
+              47,
+              255
+            ],
+            [
+              249,
+              255
+            ],
+            [
+              249,
+              291
+            ],
+            [
+              47,
+              291
+            ]
+          ]
+        }
+      ],
+      "confidence": 0.7424231151481472,
+      "combined_text": "Simplified Chinese Test\n这是简体中文测试\n包含数学题目 :\n15X4=60\n\n历史知识 :\n\n秦始皇统一了中国。\nSimplified Chinese Test 這是簡體中文測試 包含數學題目 15`4= 60 曆史知識 秦始皇統一7中國",
+      "image_path": "test_images/simplified_chinese_test.png"
+    },
+    "accuracy_metrics": {
+      "overall_accuracy": 45.94594594594595,
+      "character_accuracy": 0,
+      "word_accuracy": 91.8918918918919,
+      "confidence_score": 0.7424231151481472,
+      "expected_text": "这是简体中文测试。包含数学题目：15 × 4 = 60历史知识：秦始皇统一了中国。",
+      "ocr_text": "Simplified Chinese Test\n这是简体中文测试\n包含数学题目 :\n15X4=60\n\n历史知识 :\n\n秦始皇统一了中国。\nSimplified Chinese Test 這是簡體中文測試 包含數學題目 15`4= 60 曆史知識 秦始皇統一7中國",
+      "text_length_ratio": 3.1951219512195124
+    },
+    "success": true
+  },
+  "mixed_text": {
+    "image_path": "test_images/mixed_language_test.png",
+    "ocr_result": {
+      "tesseract_text": "Mixed Language Test\n\n混合語言測試 Mixed Language Test\n数学 Mathematics:\n\n面積=長X寬\n\nArea = Length X Width\n\n科学 Science:\n\n重力 Gravity = 9.8 m/s?",
+      "easyocr_text": "Mixed Langudge Test 混合語言測試 Mixed Langudge Test 數學 athematics: 面積=長X寬 Area =Length X lidth 科學 Science: 重力 Gravity=9.8 m/s",
+      "easyocr_detailed": [
+        {
+          "text": "Mixed Langudge Test",
+          "confidence": 0.7265882473621105,
+          "bbox": [
+            [
+              48,
+              46
+            ],
+            [
+              300,
+              46
+            ],
+            [
+              300,
+              79
+            ],
+            [
+              48,
+              79
+            ]
+          ]
+        },
+        {
+          "text": "混合語言測試 Mixed Langudge Test",
+          "confidence": 0.5452023613009773,
+          "bbox": [
+            [
+              47,
+              95
+            ],
+            [
+              451,
+              95
+            ],
+            [
+              451,
+              131
+            ],
+            [
+              47,
+              131
+            ]
+          ]
+        },
+        {
+          "text": "數學 athematics:",
+          "confidence": 0.9740925707329532,
+          "bbox": [
+            [
+              48,
+              138
+            ],
+            [
+              268,
+              138
+            ],
+            [
+              268,
+              168
+            ],
+            [
+              48,
+              168
+            ]
+          ]
+        },
+        {
+          "text": "面積=長X寬",
+          "confidence": 0.24592269838782008,
+          "bbox": [
+            [
+              48,
+              178
+            ],
+            [
+              206,
+              178
+            ],
+            [
+              206,
+              210
+            ],
+            [
+              48,
+              210
+            ]
+          ]
+        },
+        {
+          "text": "Area =Length X lidth",
+          "confidence": 0.3154227589172041,
+          "bbox": [
+            [
+              48,
+              218
+            ],
+            [
+              314,
+              218
+            ],
+            [
+              314,
+              250
+            ],
+            [
+              48,
+              250
+            ]
+          ]
+        },
+        {
+          "text": "科學 Science:",
+          "confidence": 0.9782374646113576,
+          "bbox": [
+            [
+              47,
+              255
+            ],
+            [
+              211,
+              255
+            ],
+            [
+              211,
+              291
+            ],
+            [
+              47,
+              291
+            ]
+          ]
+        },
+        {
+          "text": "重力 Gravity=9.8 m/s",
+          "confidence": 0.7993058980467511,
+          "bbox": [
+            [
+              48,
+              298
+            ],
+            [
+              308,
+              298
+            ],
+            [
+              308,
+              328
+            ],
+            [
+              48,
+              328
+            ]
+          ]
+        }
+      ],
+      "confidence": 0.654967428479882,
+      "combined_text": "Mixed Language Test\n\n混合語言測試 Mixed Language Test\n数学 Mathematics:\n\n面積=長X寬\n\nArea = Length X Width\n\n科学 Science:\n\n重力 Gravity = 9.8 m/s?\nMixed Langudge Test 混合語言測試 Mixed Langudge Test 數學 athematics: 面積=長X寬 Area =Length X lidth 科學 Science: 重力 Gravity=9.8 m/s",
+      "image_path": "test_images/mixed_language_test.png"
+    },
+    "accuracy_metrics": {
+      "overall_accuracy": 48.275862068965516,
+      "character_accuracy": 0,
+      "word_accuracy": 96.55172413793103,
+      "confidence_score": 0.654967428479882,
+      "expected_text": "混合語言測試 Mixed Language Test數學 Mathematics:面積 = 長 × 寬Area = Length × Width科學 Science:重力 Gravity = 9.8 m/s²",
+      "ocr_text": "Mixed Language Test\n\n混合語言測試 Mixed Language Test\n数学 Mathematics:\n\n面積=長X寬\n\nArea = Length X Width\n\n科学 Science:\n\n重力 Gravity = 9.8 m/s?\nMixed Langudge Test 混合語言測試 Mixed Langudge Test 數學 athematics: 面積=長X寬 Area =Length X lidth 科學 Science: 重力 Gravity=9.8 m/s",
+      "text_length_ratio": 2.4134615384615383
+    },
+    "success": true
+  },
+  "handwritten_simulation": {
+    "image_path": "test_images/handwritten_simulation.png",
+    "ocr_result": {
+      "tesseract_text": "Hondwritten Simulation Test\n手写字体模气\n数学计算 :\n\n25+18=43\n\n细胞是生命的基本单位",
+      "easyocr_text": "Handwritten Simulation Test 手寫字體模擬 數學計算 25+ 18 = 43 科學筆記 : 細胞是生命的基本單位",
+      "easyocr_detailed": [
+        {
+          "text": "Handwritten Simulation Test",
+          "confidence": 0.7225157663222086,
+          "bbox": [
+            [
+              48,
+              48
+            ],
+            [
+              320,
+              48
+            ],
+            [
+              320,
+              72
+            ],
+            [
+              48,
+              72
+            ]
+          ]
+        },
+        {
+          "text": "手寫字體模擬",
+          "confidence": 0.9960408806153721,
+          "bbox": [
+            [
+              46,
+              96
+            ],
+            [
+              172,
+              96
+            ],
+            [
+              172,
+              124
+            ],
+            [
+              46,
+              124
+            ]
+          ]
+        },
+        {
+          "text": "數學計算",
+          "confidence": 0.9941588640213013,
+          "bbox": [
+            [
+              42,
+              132
+            ],
+            [
+              130,
+              132
+            ],
+            [
+              130,
+              160
+            ],
+            [
+              42,
+              160
+            ]
+          ]
+        },
+        {
+          "text": "25+ 18 = 43",
+          "confidence": 0.44950403031309355,
+          "bbox": [
+            [
+              48,
+              166
+            ],
+            [
+              166,
+              166
+            ],
+            [
+              166,
+              190
+            ],
+            [
+              48,
+              190
+            ]
+          ]
+        },
+        {
+          "text": "科學筆記 :",
+          "confidence": 0.615488518500272,
+          "bbox": [
+            [
+              46,
+              200
+            ],
+            [
+              146,
+              200
+            ],
+            [
+              146,
+              226
+            ],
+            [
+              46,
+              226
+            ]
+          ]
+        },
+        {
+          "text": "細胞是生命的基本單位",
+          "confidence": 0.9498239577067148,
+          "bbox": [
+            [
+              46,
+              234
+            ],
+            [
+              252,
+              234
+            ],
+            [
+              252,
+              264
+            ],
+            [
+              46,
+              264
+            ]
+          ]
+        }
+      ],
+      "confidence": 0.7879220029131604,
+      "combined_text": "Hondwritten Simulation Test\n手写字体模气\n数学计算 :\n\n25+18=43\n\n细胞是生命的基本单位\nHandwritten Simulation Test 手寫字體模擬 數學計算 25+ 18 = 43 科學筆記 : 細胞是生命的基本單位",
+      "image_path": "test_images/handwritten_simulation.png"
+    },
+    "accuracy_metrics": {
+      "overall_accuracy": 47.05882352941176,
+      "character_accuracy": 0,
+      "word_accuracy": 94.11764705882352,
+      "confidence_score": 0.7879220029131604,
+      "expected_text": "手寫字體模擬數學計算：25 + 18 = 43科學筆記：細胞是生命的基本單位",
+      "ocr_text": "Hondwritten Simulation Test\n手写字体模气\n数学计算 :\n\n25+18=43\n\n细胞是生命的基本单位\nHandwritten Simulation Test 手寫字體模擬 數學計算 25+ 18 = 43 科學筆記 : 細胞是生命的基本單位",
+      "text_length_ratio": 3.5
+    },
+    "success": true
+  },
+  "educational_content": {
+    "image_path": "test_images/educational_content.png",
+    "ocr_result": {
+      "tesseract_text": "Educational Content Test\n數學題目 :\n\n解方程 : 2x+5= 13\n\n解:X=4\n\n物理概念 :\n\n生顿第二定律 : F= mal\nA= 8S X 加速度",
+      "easyocr_text": "Educationa Content Test 教育內容測試 數學題目 解方程: 2x+5=13 解:X=4 物理概念 牛頓第二定律: F= ma 力=質量`加速度",
+      "easyocr_detailed": [
+        {
+          "text": "Educationa Content Test",
+          "confidence": 0.9164721337351747,
+          "bbox": [
+            [
+              48,
+              46
+            ],
+            [
+              350,
+              46
+            ],
+            [
+              350,
+              76
+            ],
+            [
+              48,
+              76
+            ]
+          ]
+        },
+        {
+          "text": "教育內容測試",
+          "confidence": 0.9317127079879314,
+          "bbox": [
+            [
+              46,
+              98
+            ],
+            [
+              198,
+              98
+            ],
+            [
+              198,
+              130
+            ],
+            [
+              46,
+              130
+            ]
+          ]
+        },
+        {
+          "text": "數學題目",
+          "confidence": 0.9989035725593567,
+          "bbox": [
+            [
+              46,
+              138
+            ],
+            [
+              152,
+              138
+            ],
+            [
+              152,
+              170
+            ],
+            [
+              46,
+              170
+            ]
+          ]
+        },
+        {
+          "text": "解方程: 2x+5=13",
+          "confidence": 0.8793724336320152,
+          "bbox": [
+            [
+              48,
+              178
+            ],
+            [
+              268,
+              178
+            ],
+            [
+              268,
+              210
+            ],
+            [
+              48,
+              210
+            ]
+          ]
+        },
+        {
+          "text": "解:X=4",
+          "confidence": 0.9466006346656393,
+          "bbox": [
+            [
+              45,
+              218
+            ],
+            [
+              153,
+              218
+            ],
+            [
+              153,
+              248
+            ],
+            [
+              45,
+              248
+            ]
+          ]
+        },
+        {
+          "text": "物理概念",
+          "confidence": 0.9747814536094666,
+          "bbox": [
+            [
+              48,
+              258
+            ],
+            [
+              154,
+              258
+            ],
+            [
+              154,
+              288
+            ],
+            [
+              48,
+              288
+            ]
+          ]
+        },
+        {
+          "text": "牛頓第二定律: F= ma",
+          "confidence": 0.6843180115384593,
+          "bbox": [
+            [
+              46,
+              294
+            ],
+            [
+              299,
+              294
+            ],
+            [
+              299,
+              332
+            ],
+            [
+              46,
+              332
+            ]
+          ]
+        },
+        {
+          "text": "力=質量`加速度",
+          "confidence": 0.3427391962652066,
+          "bbox": [
+            [
+              48,
+              338
+            ],
+            [
+              254,
+              338
+            ],
+            [
+              254,
+              370
+            ],
+            [
+              48,
+              370
+            ]
+          ]
+        }
+      ],
+      "confidence": 0.8343625179991563,
+      "combined_text": "Educational Content Test\n數學題目 :\n\n解方程 : 2x+5= 13\n\n解:X=4\n\n物理概念 :\n\n生顿第二定律 : F= mal\nA= 8S X 加速度\nEducationa Content Test 教育內容測試 數學題目 解方程: 2x+5=13 解:X=4 物理概念 牛頓第二定律: F= ma 力=質量`加速度",
+      "image_path": "test_images/educational_content.png"
+    },
+    "accuracy_metrics": {
+      "overall_accuracy": 44.11764705882353,
+      "character_accuracy": 0,
+      "word_accuracy": 88.23529411764706,
+      "confidence_score": 0.8343625179991563,
+      "expected_text": "教育內容測試數學題目：解方程：2x + 5 = 13解：x = 4物理概念：牛頓第二定律：F = ma力 = 質量 × 加速度",
+      "ocr_text": "Educational Content Test\n數學題目 :\n\n解方程 : 2x+5= 13\n\n解:X=4\n\n物理概念 :\n\n生顿第二定律 : F= mal\nA= 8S X 加速度\nEducationa Content Test 教育內容測試 數學題目 解方程: 2x+5=13 解:X=4 物理概念 牛頓第二定律: F= ma 力=質量`加速度",
+      "text_length_ratio": 2.761904761904762
+    },
+    "success": true
+  },
+  "test_summary": {
+    "total_tests": 5,
+    "successful_tests": 5,
+    "total_time": 12.352650880813599,
+    "average_time_per_test": 2.4705301761627196
+  }
+}
