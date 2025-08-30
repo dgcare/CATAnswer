@@ -82,17 +82,22 @@ class OCREngine:
         
         return cleaned
     
-    def extract_text_tesseract(self, image: np.ndarray) -> str:
+    def extract_text_tesseract(self, image) -> str:
         """
         Extract text using Tesseract OCR
         
         Args:
-            image: Input image as numpy array
+            image: Input image as numpy array or PIL Image
             
         Returns:
             Extracted text
         """
         try:
+            # Convert PIL Image to numpy array if needed
+            if hasattr(image, 'convert'):
+                # It's a PIL Image
+                image = np.array(image)
+            
             # Preprocess image
             processed = self.preprocess_image(image)
             
@@ -107,13 +112,13 @@ class OCREngine:
             logger.error(f"Tesseract OCR failed: {e}")
             return ""
     
-    def extract_text_easyocr(self, image: np.ndarray) -> List[Dict]:
+    def extract_text_easyocr(self, image) -> List[Dict]:
         """
         Extract text using EasyOCR (better for Chinese and handwriting)
         
         Args:
-            image: Input image as numpy array
-            
+            image: Input image as numpy array or PIL Image
+        
         Returns:
             List of detected text with confidence scores
         """
@@ -122,6 +127,11 @@ class OCREngine:
             return []
             
         try:
+            # Convert PIL Image to numpy array if needed
+            if hasattr(image, 'convert'):
+                # It's a PIL Image
+                image = np.array(image)
+            
             results = self.easyocr_reader.readtext(image)
             
             # Format results
