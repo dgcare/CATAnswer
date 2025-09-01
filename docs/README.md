@@ -10,6 +10,8 @@ This system processes 1TB+ of educational documents (textbooks, workbooks, test 
 
 - **Batch Document Processing**: Handles 1TB+ of PDF/DOCX documents
 - **Multi-language OCR**: Supports Traditional Chinese, Simplified Chinese, and handwriting recognition
+- **PDF Splitting**: Splits scanned double-page PDFs into individual left/right pages
+- **Layout Preservation**: Maintains original document layout with OCR text overlay
 - **AI Learning**: Learns publisher-specific answer patterns and teaching styles
 - **Web Interface**: Modern web application with mobile photo upload capability
 - **Local LLM Integration**: Uses Ollama/DeepSeek for cost-effective AI processing
@@ -41,6 +43,33 @@ This system processes 1TB+ of educational documents (textbooks, workbooks, test 
 2. Set up OCR: `brew install tesseract tesseract-lang` (macOS)
 3. Start local LLM: `ollama run deepseek-coder`
 4. Run the application: `python main.py`
+
+## PDF Splitting
+
+### Command Line Usage
+```bash
+# Analyze PDF structure
+python document_processor/pdf_splitter.py --analyze input.pdf
+
+# Split double-page PDFs
+python document_processor/pdf_splitter.py input.pdf -o output_dir -m vertical
+
+# With overlap
+python document_processor/pdf_splitter.py input.pdf -o output_dir -m vertical --overlap 10
+```
+
+### GUI Usage
+```bash
+# Launch the PDF splitter GUI
+python scripts/launch_pdf_splitter.py
+```
+
+### Features
+- **Automatic Detection**: Automatically detects double-page spreads
+- **Flexible Splitting**: Vertical (left/right) or horizontal (top/bottom) splitting
+- **Overlap Control**: Configurable overlap between split pages
+- **Batch Processing**: Process entire PDFs with one command
+- **Analysis Mode**: Preview what will be split before processing
 
 ## License
 
