@@ -14,6 +14,12 @@ pytesseract==0.3.10
 easyocr==1.7.0
 langdetect==1.0.9
 
+# OLMOCR dependencies (optional - requires GPU for local installation)
+# Uncomment the following lines if you want to install OLMOCR locally
+# Note: OLMOCR requires significant GPU resources (15GB+ VRAM) and CUDA
+# olmocr  # Install with: pip install olmocr
+# Note: M1/M2 Macs are not supported due to CUDA requirements
+
 # AI and machine learning
 torch==2.1.1
 transformers==4.35.2

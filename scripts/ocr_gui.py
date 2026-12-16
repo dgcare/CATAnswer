@@ -16,7 +16,9 @@ project_root = Path(__file__).parent
 sys.path.insert(0, str(project_root))
 
 from document_processor.ocr_engine import OCREngine
+from document_processor.olmocr_engine import OLMOCREngine
 from document_processor.document_parser import DocumentParser
+from document_processor.hybrid_pdf_processor import HybridPDFProcessor
 
 class OCRGUI:
     def __init__(self, root):
@@ -105,6 +107,48 @@ class OCRGUI:
                                style='Primary.TButton',
                                command=self.browse_file)
         browse_btn.pack(side='right')
+        
+        # OCR Engine selection
+        engine_frame = tk.Frame(main_frame, bg=self.colors['background'])
+        engine_frame.pack(fill='x', pady=(0, 20))
+        
+        engine_label = ttk.Label(engine_frame, 
+                                text="OCR Engine:", 
+                                style='Header.TLabel')
+        engine_label.pack(anchor='w')
+        
+        # Engine selection radio buttons
+        self.engine_var = tk.StringVar(value="standard")
+        
+        engine_options_frame = tk.Frame(engine_frame, bg=self.colors['background'])
+        engine_options_frame.pack(fill='x', pady=(5, 0))
+        
+        standard_radio = tk.Radiobutton(engine_options_frame, 
+                                       text="Standard OCR (Tesseract + EasyOCR)", 
+                                       variable=self.engine_var, 
+                                       value="standard",
+                                       bg=self.colors['background'],
+                                       fg=self.colors['text'],
+                                       font=('Arial', 10))
+        standard_radio.pack(anchor='w')
+        
+        olmocr_radio = tk.Radiobutton(engine_options_frame, 
+                                     text="OLMOCR (AI-powered, requires local installation)", 
+                                     variable=self.engine_var, 
+                                     value="olmocr",
+                                     bg=self.colors['background'],
+                                     fg=self.colors['text'],
+                                     font=('Arial', 10))
+        olmocr_radio.pack(anchor='w')
+        
+        hybrid_radio = tk.Radiobutton(engine_options_frame, 
+                                     text="Hybrid (OLMOCR + Standard OCR)", 
+                                     variable=self.engine_var, 
+                                     value="hybrid",
+                                     bg=self.colors['background'],
+                                     fg=self.colors['text'],
+                                     font=('Arial', 10))
+        hybrid_radio.pack(anchor='w')
         
         # Process button
         process_frame = tk.Frame(main_frame, bg=self.colors['background'])
@@ -220,39 +264,71 @@ class OCRGUI:
             self.root.after(0, self._enable_process_button)
     
     def _process_image(self, file_path):
-        """Process image file with OCR"""
+        """Process image file with selected OCR engine"""
         try:
-            # Initialize OCR engine
-            ocr_engine = OCREngine()
+            engine_type = self.engine_var.get()
+            results = None
             
-            # Process the image
-            results = ocr_engine.process_image_file(str(file_path))
+            if engine_type == "standard":
+                # Use standard OCR engine
+                ocr_engine = OCREngine()
+                results = ocr_engine.process_image_file(str(file_path))
+                
+            elif engine_type == "olmocr":
+                # Use OLMOCR engine (requires local installation)
+                olmocr_engine = OLMOCREngine(use_local=True)
+                if not olmocr_engine.is_available():
+                    self._show_error("OLMOCR is not available. Please install OLMOCR locally or use the web interface at https://olmocr.org")
+                    return
+                results = olmocr_engine.process_image_file(str(file_path))
+                
+            elif engine_type == "hybrid":
+                # Use hybrid processor with OLMOCR
+                processor = HybridPDFProcessor(use_olmocr=True, olmocr_local=True)
+                # For single images, we'll use OLMOCR directly
+                olmocr_engine = OLMOCREngine(use_local=True)
+                if olmocr_engine.is_available():
+                    results = olmocr_engine.process_image_file(str(file_path))
+                else:
+                    # Fallback to standard OCR
+                    ocr_engine = OCREngine()
+                    results = ocr_engine.process_image_file(str(file_path))
             
-            if 'error' in results:
-                self._show_error(f"OCR Error: {results['error']}")
+            if not results or 'error' in results:
+                error_msg = results.get('error', 'Unknown error') if results else 'No results returned'
+                self._show_error(f"OCR Error: {error_msg}")
                 return
             
             # Format results for display
             output = f"🔍 OCR Results for: {file_path.name}\n"
             output += "=" * 60 + "\n\n"
+            output += f"🔧 Engine Used: {engine_type.upper()}\n"
             output += f"📊 Confidence Score: {results.get('confidence', 'N/A'):.2f}\n\n"
             
             output += "📝 EXTRACTED TEXT:\n"
             output += "-" * 40 + "\n"
-            output += results.get('combined_text', 'No text extracted') + "\n\n"
             
-            if results.get('tesseract_text'):
-                output += "🔤 Tesseract Results:\n"
-                output += "-" * 20 + "\n"
-                output += results['tesseract_text'] + "\n\n"
-            
-            if results.get('easyocr_text'):
-                output += "🤖 EasyOCR Results:\n"
-                output += "-" * 20 + "\n"
-                output += results['easyocr_text'] + "\n\n"
+            if engine_type == "olmocr" or engine_type == "hybrid":
+                # OLMOCR results
+                output += results.get('text', 'No text extracted') + "\n\n"
+                if results.get('method'):
+                    output += f"🔧 Method: {results['method']}\n\n"
+            else:
+                # Standard OCR results
+                output += results.get('combined_text', 'No text extracted') + "\n\n"
+                
+                if results.get('tesseract_text'):
+                    output += "🔤 Tesseract Results:\n"
+                    output += "-" * 20 + "\n"
+                    output += results['tesseract_text'] + "\n\n"
+                
+                if results.get('easyocr_text'):
+                    output += "🤖 EasyOCR Results:\n"
+                    output += "-" * 20 + "\n"
+                    output += results['easyocr_text'] + "\n\n"
             
             # Save results to file
-            output_file = f"ocr_results_{file_path.stem}.txt"
+            output_file = f"ocr_results_{file_path.stem}_{engine_type}.txt"
             with open(output_file, 'w', encoding='utf-8') as f:
                 f.write(output)
             
@@ -263,38 +339,75 @@ class OCRGUI:
             self._show_error(f"Error processing image: {str(e)}")
     
     def _process_document(self, file_path):
-        """Process document file"""
+        """Process document file with selected OCR engine"""
         try:
-            # Initialize document parser
-            parser = DocumentParser()
+            engine_type = self.engine_var.get()
             
-            # Get document summary
-            summary = parser.get_document_summary(str(file_path))
-            
-            # Extract text content
-            text_content = parser.extract_text_only(str(file_path))
-            
-            # Format results for display
-            output = f"📄 Document Analysis for: {file_path.name}\n"
-            output += "=" * 60 + "\n\n"
-            output += f"📊 Document Type: {summary['document_type']}\n"
-            output += f"🔐 Document Hash: {summary['document_hash'][:16]}...\n\n"
-            
-            if summary['document_type'] == 'pdf':
-                output += f"📖 Pages: {summary['page_count']}\n"
-                output += f"📝 Total Text Length: {summary['total_text_length']:,} characters\n"
-                output += f"🖼️  Total Images: {summary['total_images']}\n\n"
-            else:  # docx
-                output += f"📝 Paragraphs: {summary['paragraphs_count']}\n"
-                output += f"📊 Tables: {summary['tables_count']}\n"
-                output += f"📝 Total Text Length: {summary['total_text_length']:,} characters\n\n"
-            
-            output += "📝 EXTRACTED TEXT CONTENT:\n"
-            output += "-" * 40 + "\n"
-            output += text_content + "\n"
+            if file_path.suffix.lower() == '.pdf' and engine_type in ['olmocr', 'hybrid']:
+                # Use hybrid processor for PDFs with OLMOCR
+                processor = HybridPDFProcessor(use_olmocr=True, olmocr_local=True)
+                
+                # Create output directory
+                output_dir = file_path.parent / f"{file_path.stem}_olmocr_output"
+                output_dir.mkdir(exist_ok=True)
+                
+                # Process the PDF
+                results = processor.process_hybrid_pdf(str(file_path), str(output_dir))
+                
+                # Format results for display
+                output = f"📄 PDF Analysis with OLMOCR: {file_path.name}\n"
+                output += "=" * 60 + "\n\n"
+                output += f"🔧 Engine Used: {engine_type.upper()}\n"
+                output += f"📖 Total Pages: {results['page_count']}\n"
+                output += f"📝 Text Pages: {results['text_pages']}\n"
+                output += f"🖼️  Image Pages: {results['image_pages']}\n"
+                output += f"📊 Average Confidence: {results['average_confidence']:.2f}\n"
+                output += f"📁 Output Directory: {results['output_directory']}\n\n"
+                
+                output += "📝 EXTRACTED TEXT CONTENT:\n"
+                output += "-" * 40 + "\n"
+                output += results['total_text'] + "\n\n"
+                
+                # Add page-by-page details
+                output += "📋 PAGE-BY-PAGE ANALYSIS:\n"
+                output += "-" * 40 + "\n"
+                for page in results['pages']:
+                    page_type = "📝" if page['page_type'] == 'text' else "🖼️"
+                    output += f"{page_type} Page {page['page_number']}: {page['page_type']} "
+                    output += f"(confidence: {page['confidence']:.2f})\n"
+                
+            else:
+                # Use standard document parser
+                parser = DocumentParser()
+                
+                # Get document summary
+                summary = parser.get_document_summary(str(file_path))
+                
+                # Extract text content
+                text_content = parser.extract_text_only(str(file_path))
+                
+                # Format results for display
+                output = f"📄 Document Analysis for: {file_path.name}\n"
+                output += "=" * 60 + "\n\n"
+                output += f"🔧 Engine Used: {engine_type.upper()}\n"
+                output += f"📊 Document Type: {summary['document_type']}\n"
+                output += f"🔐 Document Hash: {summary['document_hash'][:16]}...\n\n"
+                
+                if summary['document_type'] == 'pdf':
+                    output += f"📖 Pages: {summary['page_count']}\n"
+                    output += f"📝 Total Text Length: {summary['total_text_length']:,} characters\n"
+                    output += f"🖼️  Total Images: {summary['total_images']}\n\n"
+                else:  # docx
+                    output += f"📝 Paragraphs: {summary['paragraphs_count']}\n"
+                    output += f"📊 Tables: {summary['tables_count']}\n"
+                    output += f"📝 Total Text Length: {summary['total_text_length']:,} characters\n\n"
+                
+                output += "📝 EXTRACTED TEXT CONTENT:\n"
+                output += "-" * 40 + "\n"
+                output += text_content + "\n"
             
             # Save results to file
-            output_file = f"document_results_{file_path.stem}.txt"
+            output_file = f"document_results_{file_path.stem}_{engine_type}.txt"
             with open(output_file, 'w', encoding='utf-8') as f:
                 f.write(output)
             

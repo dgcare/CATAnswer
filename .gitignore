@@ -1,0 +1,17 @@
+# mac-to-any-machine
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+venv/
+node_modules/
+.env
+.env.local
+secrets.env
+cookies.txt
+telegram.env
+wp-credentials.local
+youtube_api_key.txt
+*.pem
+.hf-cache/
+test-data/

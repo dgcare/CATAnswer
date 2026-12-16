@@ -53,7 +53,10 @@ def main():
                     input_pdf, 
                     output_dir, 
                     'vertical',  # left/right split
-                    0  # no overlap
+                    0,           # no overlap
+                    force_split=True,
+                    combine_output=True,
+                    save_individual_files=False
                 )
                 
                 print(f"\n✅ Successfully split PDF into {len(output_files)} files:")

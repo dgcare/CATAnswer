@@ -9,7 +9,13 @@ import sys
 import os
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from document_processor.pdf_splitter import PDFSplitter
+# Lazy import to handle environments missing PyMuPDF (fitz)
+try:
+    from document_processor.pdf_splitter import PDFSplitter  # noqa: F401
+    _pdfsplitter_import_error = None
+except Exception as _e:  # ImportError or other runtime import errors
+    PDFSplitter = None  # type: ignore
+    _pdfsplitter_import_error = _e
 
 
 class PDFSplitterGUI:
@@ -19,11 +25,15 @@ class PDFSplitterGUI:
         self.root.geometry("800x600")
         self.root.configure(bg='#f0f8ff')  # Light blue background
         
-        self.splitter = PDFSplitter()
+        # Initialize splitter if available; otherwise keep None and show guidance on use
+        self.splitter = PDFSplitter() if PDFSplitter is not None else None
         self.input_file = None
         self.output_dir = None
         
         self.setup_ui()
+
+        if self.splitter is None:
+            self._show_missing_dependency_help()
     
     def setup_ui(self):
         # Main frame
@@ -67,20 +77,31 @@ class PDFSplitterGUI:
         overlap_spin = ttk.Spinbox(main_frame, from_=0, to=100, textvariable=self.overlap_var, width=10)
         overlap_spin.grid(row=4, column=1, sticky=tk.W, padx=(10, 5), pady=5)
         
+        # Force split option
+        self.force_split_var = tk.BooleanVar(value=False)
+        force_chk = ttk.Checkbutton(main_frame, text="Force split every page", variable=self.force_split_var)
+        force_chk.grid(row=4, column=2, sticky=tk.W, pady=5)
+
+        # Output format
+        ttk.Label(main_frame, text="Output format:").grid(row=5, column=0, sticky=tk.W, pady=5)
+        self.format_var = tk.StringVar(value="pdf")
+        format_combo = ttk.Combobox(main_frame, textvariable=self.format_var, values=["pdf", "docx"], state="readonly")
+        format_combo.grid(row=5, column=1, sticky=(tk.W, tk.E), padx=(10, 5), pady=5)
+        
         # Buttons frame
         button_frame = ttk.Frame(main_frame)
-        button_frame.grid(row=5, column=0, columnspan=3, pady=20)
+        button_frame.grid(row=6, column=0, columnspan=3, pady=20)
         
         ttk.Button(button_frame, text="Analyze PDF", command=self.analyze_pdf).pack(side=tk.LEFT, padx=5)
         ttk.Button(button_frame, text="Split PDF", command=self.split_pdf).pack(side=tk.LEFT, padx=5)
         ttk.Button(button_frame, text="Clear", command=self.clear_all).pack(side=tk.LEFT, padx=5)
         
         # Results area
-        ttk.Label(main_frame, text="Results:").grid(row=6, column=0, sticky=tk.W, pady=(20, 5))
+        ttk.Label(main_frame, text="Results:").grid(row=7, column=0, sticky=tk.W, pady=(20, 5))
         
         # Create a frame for the text area
         text_frame = ttk.Frame(main_frame)
-        text_frame.grid(row=7, column=0, columnspan=3, sticky=(tk.W, tk.E, tk.N, tk.S), pady=5)
+        text_frame.grid(row=8, column=0, columnspan=3, sticky=(tk.W, tk.E, tk.N, tk.S), pady=5)
         text_frame.columnconfigure(0, weight=1)
         text_frame.rowconfigure(0, weight=1)
         
@@ -88,7 +109,7 @@ class PDFSplitterGUI:
         self.result_text.grid(row=0, column=0, sticky=(tk.W, tk.E, tk.N, tk.S))
         
         # Configure main frame row weights
-        main_frame.rowconfigure(7, weight=1)
+        main_frame.rowconfigure(8, weight=1)
     
     def browse_file(self):
         filename = filedialog.askopenfilename(
@@ -110,6 +131,8 @@ class PDFSplitterGUI:
             self.output_dir = directory
     
     def analyze_pdf(self):
+        if not self._ensure_splitter():
+            return
         if not self.input_file:
             messagebox.showerror("Error", "Please select an input PDF file first.")
             return
@@ -137,6 +160,8 @@ class PDFSplitterGUI:
             messagebox.showerror("Error", f"Analysis failed: {e}")
     
     def split_pdf(self):
+        if not self._ensure_splitter():
+            return
         if not self.input_file:
             messagebox.showerror("Error", "Please select an input PDF file first.")
             return
@@ -151,14 +176,18 @@ class PDFSplitterGUI:
                 self.input_file,
                 self.output_dir,
                 self.method_var.get(),
-                self.overlap_var.get()
+                self.overlap_var.get(),
+                self.force_split_var.get(),
+                combine_output=True,
+                save_individual_files=False
+                , output_format=self.format_var.get(), append_timestamp=True
             )
             
-            self.log_message(f"\n✅ Successfully split PDF into {len(output_files)} files:")
+            self.log_message(f"\n✅ Successfully split PDF into {len(output_files)} file(s):")
             for file_path in output_files:
                 self.log_message(f"  📄 {file_path}")
             
-            messagebox.showinfo("Success", f"PDF split successfully!\nCreated {len(output_files)} files.")
+            messagebox.showinfo("Success", f"PDF split successfully!\nCreated {len(output_files)} file(s).")
             
         except Exception as e:
             self.log_message(f"❌ Error during splitting: {e}")
@@ -175,6 +204,34 @@ class PDFSplitterGUI:
         self.result_text.insert(tk.END, message + "\n")
         self.result_text.see(tk.END)
         self.root.update()
+
+    def _ensure_splitter(self) -> bool:
+        """Ensure the PDF splitter is available; otherwise show guidance."""
+        if self.splitter is not None:
+            return True
+        self._show_missing_dependency_help()
+        return False
+
+    def _show_missing_dependency_help(self):
+        """Display a clear message about installing required dependencies."""
+        python_exec = sys.executable
+        err_msg = str(_pdfsplitter_import_error) if _pdfsplitter_import_error else "PyMuPDF (fitz) not installed."
+        guidance = (
+            "PyMuPDF (fitz) is missing in the current environment.\n\n"
+            f"Python: {python_exec}\n\n"
+            "Install the dependencies and relaunch:\n"
+            "  python -m pip install PyMuPDF Pillow numpy\n\n"
+            "If using conda:\n"
+            "  conda activate p311\n"
+            "  python -m pip install PyMuPDF Pillow numpy\n"
+        )
+        self.log_message(f"❗ Dependency error: {err_msg}")
+        self.log_message(guidance)
+        try:
+            messagebox.showwarning("Missing dependency", guidance)
+        except Exception:
+            # In case Tk is not fully initialized yet
+            pass
 
 
 def main():

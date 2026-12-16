@@ -10,21 +10,39 @@ import logging
 from pathlib import Path
 from typing import Dict, List, Tuple, Optional
 from .ocr_engine import OCREngine
+from .olmocr_engine import OLMOCREngine
 
 logger = logging.getLogger(__name__)
 
 class HybridPDFProcessor:
     """Process PDFs with mixed content (text + scanned images)"""
     
-    def __init__(self, ocr_engine: Optional[OCREngine] = None):
+    def __init__(self, ocr_engine: Optional[OCREngine] = None, use_olmocr: bool = False, olmocr_local: bool = False):
         """
         Initialize hybrid PDF processor
         
         Args:
             ocr_engine: OCR engine instance (optional)
+            use_olmocr: Whether to use OLMOCR for OCR processing
+            olmocr_local: Whether to use local OLMOCR installation (requires GPU)
         """
         self.ocr_engine = ocr_engine or OCREngine()
-        logger.info("Hybrid PDF Processor initialized")
+        self.use_olmocr = use_olmocr
+        self.olmocr_engine = None
+        
+        if use_olmocr:
+            try:
+                self.olmocr_engine = OLMOCREngine(use_local=olmocr_local)
+                if self.olmocr_engine.is_available():
+                    logger.info("OLMOCR engine initialized successfully")
+                else:
+                    logger.warning("OLMOCR not available, falling back to standard OCR")
+                    self.use_olmocr = False
+            except Exception as e:
+                logger.warning(f"Failed to initialize OLMOCR: {e}, falling back to standard OCR")
+                self.use_olmocr = False
+        
+        logger.info(f"Hybrid PDF Processor initialized (OLMOCR: {'enabled' if use_olmocr else 'disabled'})")
     
     def process_hybrid_pdf(self, pdf_path: str, output_dir: Optional[str] = None) -> Dict[str, any]:
         """
@@ -167,7 +185,25 @@ class HybridPDFProcessor:
                 img.save(image_path, "PNG")
                 
                 # Run OCR on the image
-                ocr_result = self.ocr_engine.process_image_array(img)
+                if self.use_olmocr and self.olmocr_engine:
+                    # Use OLMOCR for better accuracy
+                    ocr_result = self.olmocr_engine.process_image_array(img)
+                    if ocr_result.get('success', False):
+                        # Format OLMOCR result to match expected structure
+                        ocr_result = {
+                            'combined_text': ocr_result.get('text', ''),
+                            'tesseract_text': '',
+                            'easyocr_text': '',
+                            'confidence': ocr_result.get('confidence', 0.9),
+                            'method': 'olmocr'
+                        }
+                    else:
+                        # Fallback to standard OCR if OLMOCR fails
+                        logger.warning("OLMOCR failed, falling back to standard OCR")
+                        ocr_result = self.ocr_engine.process_image_array(img)
+                else:
+                    # Use standard OCR
+                    ocr_result = self.ocr_engine.process_image_array(img)
                 
                 return {
                     'page_number': page_num + 1,
@@ -254,18 +290,20 @@ class HybridPDFProcessor:
             logger.error(f"Error analyzing PDF {pdf_path}: {e}")
             raise
 
-def process_hybrid_pdf(pdf_path: str, output_dir: Optional[str] = None):
+def process_hybrid_pdf(pdf_path: str, output_dir: Optional[str] = None, use_olmocr: bool = False, olmocr_local: bool = False):
     """
     Convenience function to process a hybrid PDF
     
     Args:
         pdf_path: Path to PDF file
         output_dir: Directory to save results
+        use_olmocr: Whether to use OLMOCR for OCR processing
+        olmocr_local: Whether to use local OLMOCR installation (requires GPU)
         
     Returns:
         Processing results
     """
-    processor = HybridPDFProcessor()
+    processor = HybridPDFProcessor(use_olmocr=use_olmocr, olmocr_local=olmocr_local)
     return processor.process_hybrid_pdf(pdf_path, output_dir)
 
 def analyze_pdf_structure(pdf_path: str):
